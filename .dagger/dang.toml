@@ -1,0 +1,20 @@
+dang = "2.5"
+
+[imports]
+
+[imports.Dagger]
+dagger = "v1.0.0"
+
+[imports.Dagger.modules]
+
+[imports.Dagger.modules.archive]
+source = "github.com/frantjc/daggerverse/archive@d0e7ae08145284206d0a929c52171512abd17ca8"
+
+[imports.Dagger.modules.gh]
+source = "github.com/frantjc/daggerverse/gh@d0e7ae08145284206d0a929c52171512abd17ca8"
+
+[imports.Dagger.modules.go]
+source = "github.com/frantjc/daggerverse/go@d0e7ae08145284206d0a929c52171512abd17ca8"
+
+[imports.Dagger.modules.upx]
+source = "github.com/frantjc/daggerverse/upx@d0e7ae08145284206d0a929c52171512abd17ca8"

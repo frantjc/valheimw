@@ -1,0 +1,32 @@
+[modules.valheimw-dev]
+source = ".dagger"
+main = true
+
+[modules.dang-sdk]
+source = "dagger.io/sdk/dang"
+
+[modules.go]
+source = "github.com/frantjc/daggerverse/go@d0e7ae08145284206d0a929c52171512abd17ca8"
+
+[modules.go.check]
+skip = ["vulncheck"]
+
+[modules.go.settings]
+gitignore = true
+
+[modules.mise]
+source = "github.com/frantjc/daggerverse/mise@d0e7ae08145284206d0a929c52171512abd17ca8"
+
+[modules.mise.settings]
+gitignore = true
+
+[modules.trivy]
+source = "github.com/frantjc/daggerverse/trivy@d0e7ae08145284206d0a929c52171512abd17ca8"
+
+[sdks.dang]
+module = "dang-sdk"
+
+[sdks.dang.scopes.".dagger"]
+is-module = true
+name = "valheimw-dev"
+clients = ["github.com/frantjc/daggerverse/archive@d0e7ae08145284206d0a929c52171512abd17ca8", "github.com/frantjc/daggerverse/gh@d0e7ae08145284206d0a929c52171512abd17ca8", "github.com/frantjc/daggerverse/go@d0e7ae08145284206d0a929c52171512abd17ca8", "github.com/frantjc/daggerverse/upx@d0e7ae08145284206d0a929c52171512abd17ca8"]

@@ -16,7 +16,8 @@ jobs:
       - uses: jdx/mise-action@v4
         with:
           install_args: dagger
-      - env:
+      - name: Dagger release
+        env:
           GITHUB_TOKEN: ${{ github.token }}
         run: >-
           dagger call release

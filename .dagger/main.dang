@@ -1,0 +1,154 @@
+let gid: String! = "1001"
+let uid: String! = gid
+let group: String! = "valheimw"
+let user: String! = group
+let owner: String! = user + ":" + group
+let home: String! = "/home/" + user
+
+let registry: String! = "ghcr.io"
+
+"""
+Debian with the 32-bit libraries that steamcmd needs and the valheimw user.
+"""
+let debian: Container! {
+  container
+    .from("debian:stable-slim")
+    .withExec(["apt-get", "update", "-y"])
+    .withExec(["apt-get", "install", "-y", "--no-install-recommends", "ca-certificates", "lib32gcc-s1"])
+    .withExec(["rm", "-rf", "/var/lib/apt/lists/*"])
+    .withExec(["apt-get", "clean"])
+    .withExec(["groupadd", "-r", "-g", gid, group])
+    .withExec(["useradd", "-m", "-g", group, "-u", uid, "-r", user])
+}
+
+"""
+Development tasks for valheimw: building, running and releasing.
+"""
+type ValheimwDev {
+  """
+  Builds the valheimw binary.
+  """
+  binary(
+    ws: Workspace!,
+    version: String! = "v0.0.0-unknown",
+    goarch: String! = "",
+    goos: String! = "",
+  ): File! {
+    go(ws, gitignore: true).build(
+      pkg: "./cmd/valheimw",
+      ldflags: "-s -w -X main.version=" + version,
+      goos: goos,
+      goarch: goarch,
+    )
+  }
+
+  """
+  The valheimw binary in a Debian container with the 32-bit libraries that
+  steamcmd needs.
+  """
+  container(ws: Workspace!, version: String! = "v0.0.0-unknown"): Container! {
+    debian
+      .withEnvVariable("PATH", home + "/.local/bin:$PATH", expand: true)
+      .withFile(home + "/.local/bin/valheimw", binary(ws, version: version), expand: true, owner: owner, permissions: 448)
+      .withExec(["chown", "-R", owner, home])
+      .withUser(user)
+      .withWorkdir(home)
+      .withEntrypoint(["valheimw"])
+  }
+
+  """
+  Builds the container.
+  """
+  build(ws: Workspace!): Void @check {
+    container(ws).sync
+    null
+  }
+
+  """
+  Runs valheimw on port 8080 with some mods, but without the Valheim server
+  itself.
+  """
+  @up
+  service(ws: Workspace!): Service! {
+    container(ws)
+      .withExposedPort(8080)
+      .withSecretVariable("VALHEIM_PASSWORD", setSecret("VALHEIM_PASSWORD", "plaintext"))
+      .asService(
+        args: [
+          "--debug",
+          "--no-valheim",
+          "--mod=Advize/PlantEasily",
+          "--mod=shudnal/ExtraSlots",
+          "--mod=Goldenrevolver/Quick_Stack_Store_Sort_Trash_Restock?category=Client-side",
+        ],
+        useEntrypoint: true,
+      )
+  }
+
+  """
+  Creates a GitHub release for the latest tag with a linux/amd64 binary, and
+  publishes the container for it to ghcr.io, tagged with the version without
+  its leading "v" (and without build metadata, which image tags can't
+  contain). A prerelease is tagged only with its version; any other release
+  also with its major.minor, its major and "latest". Returns the published
+  references.
+  """
+  @cache(policy: FunctionCachePolicy.NEVER)
+  release(
+    ws: Workspace!,
+    githubToken: Secret!,
+    githubRepo: String! = "",
+  ): [String!]! {
+    let parts = githubRepo.split("/", limit: 2)
+    if (parts.length != 2) {
+      raise `expected org/repo format, got "${githubRepo}"`
+    }
+    let repo = parts[1] ?? ""
+
+    let src = ws.directory("/", gitignore: true)
+    let tag = src.asGit.latest.ref.trimPrefix("refs/tags/")
+
+    let v = SemVer(tag)
+    # Image tags can't contain build metadata.
+    let version = v.withBuild(null).string
+    let tags = if (v.isPrerelease) {
+      [version]
+    } else {
+      [version, `${v.major}.${v.minor}`, `${v.major}`, "latest"]
+    }
+
+    let asset = archive
+      .tar(
+        src
+          .filter(include: ["README.md", "LICENSE"])
+          .withFile(repo, upx.pack(binary(ws, version: tag))),
+        gzip: true,
+      )
+      .withName(`${repo}-${tag}-linux-amd64.tar.gz`)
+
+    let release = gh(githubToken).release(githubRepo, tag)
+
+    # A draft can't be published as a prerelease, so a prerelease is created
+    # as one, and any other release as a draft that is published once its
+    # assets and images are.
+    if (v.isPrerelease) {
+      release.create(generateNotes: true, prerelease: true)
+    } else {
+      release.create(draft: true, generateNotes: true)
+    }
+
+    release.upload([asset], clobber: true)
+
+    let image = container(ws, version: tag)
+      .withRegistryAuth(registry, "x-access-token", githubToken)
+    let refs = tags.map { t =>
+      image.publish(`${registry}/${githubRepo}:${t}`)
+    }
+
+    if (!v.isPrerelease) {
+      release.edit(latest: true)
+    }
+
+    refs
+  }
+}

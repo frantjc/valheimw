@@ -17,4 +17,5 @@ jobs:
       - uses: jdx/mise-action@v4
         with:
           install_args: dagger
-      - run: dagger check
+      - name: Dagger check
+        run: dagger check
