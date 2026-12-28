@@ -1,9 +1,13 @@
 # IDE
 .idea/
-.vscode/
-
-# dev
-.env
 
 # macOS
 .DS_Store
+
+# mise
+.mise/
+
+# mkdocs
+site/
+
+.env
