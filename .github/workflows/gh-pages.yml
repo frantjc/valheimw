@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/gh-pages.yml
       - docs/**
+      - mkdocs.yml
 permissions:
   contents: write
 jobs:
@@ -16,5 +17,5 @@ jobs:
       - uses: mhausenblas/mkdocs-deploy-gh-pages@1.26
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          CONFIG_FILE: docs/mkdocs.yml
+          NO_MKDOCS_2_WARNING: "true"
           REQUIREMENTS: docs/requirements.txt
