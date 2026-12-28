@@ -90,15 +90,14 @@ type ValheimwDev {
   publishes the container for it to ghcr.io, tagged with the version without
   its leading "v" (and without build metadata, which image tags can't
   contain). A prerelease is tagged only with its version; any other release
-  also with its major.minor, its major and "latest". Returns the published
-  references.
+  also with its major.minor, its major and "latest".
   """
   @cache(policy: FunctionCachePolicy.NEVER)
   release(
     ws: Workspace!,
     githubToken: Secret!,
     githubRepo: String! = "",
-  ): [String!]! {
+  ): Void {
     let parts = githubRepo.split("/", limit: 2)
     if (parts.length != 2) {
       raise `expected org/repo format, got "${githubRepo}"`
@@ -141,7 +140,7 @@ type ValheimwDev {
 
     let image = container(ws, version: tag)
       .withRegistryAuth(registry, "x-access-token", githubToken)
-    let refs = tags.map { t =>
+    tags.each { t =>
       image.publish(`${registry}/${githubRepo}:${t}`)
     }
 
@@ -149,6 +148,6 @@ type ValheimwDev {
       release.edit(latest: true)
     }
 
-    refs
+    null
   }
 }
