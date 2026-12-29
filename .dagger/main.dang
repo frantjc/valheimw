@@ -65,6 +65,34 @@ type ValheimwDev {
   }
 
   """
+  Writes `valheimw --help`, as the image runs it, between the "<!-- valheimw --help -->" and
+  "<!-- /valheimw --help -->" markers in docs/README.md.
+  """
+  docs(ws: Workspace!): Changeset! @generate {
+    let path = "docs/README.md"
+    let start = "<!-- valheimw --help -->"
+    let end = "<!-- /valheimw --help -->"
+
+    let src = ws.directory("/", include: [path])
+    let doc = src.file(path).contents
+
+    let head = doc.split(start, limit: 2)
+    if (head.length != 2) {
+      raise `${path} has no "${start}" marker`
+    }
+    let tail = head[1].split(end, limit: 2)
+    if (tail.length != 2) {
+      raise `${path} has no "${end}" marker after "${start}"`
+    }
+
+    let help = container(ws).withExec(["valheimw", "--help"]).stdout
+
+    src
+      .withNewFile(path, head[0]! + start + "\n\n```\n" + help + "```\n\n" + end + tail[1]!)
+      .changes(src)
+  }
+
+  """
   Runs valheimw on port 8080 with some mods, but without the Valheim server
   itself.
   """

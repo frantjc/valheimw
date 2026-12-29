@@ -1,8 +1,8 @@
-# valheimw docs
+# Valheimw
 
 Valheimw is a wrapper for the Valheim Dedicated Server. It installs the server with steamcmd, installs [Thunderstore](https://thunderstore.io/c/valheim/) mods and [BepInEx](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/) alongside it, runs it, and serves information about its world over HTTP.
 
-- [Install](#install): Docker, Go or a release binary.
+- [Install](#install): its Docker image.
 - [Run](#run): the server, its password and its mods.
 - [HTTP endpoints](#http-endpoints): the world, its seed and its mods.
 - [Flags](#flags): every flag of `valheimw`.
@@ -15,18 +15,10 @@ With Docker, pull valheimw's image. It's tagged with each release's version, its
 docker pull ghcr.io/frantjc/valheimw:3.5.9
 ```
 
-With Go:
-
-```sh
-go install github.com/frantjc/valheimw/cmd/valheimw@latest
-```
-
-Or download a binary for linux/amd64 from the [latest GitHub release](https://github.com/frantjc/valheimw/releases/latest). Valheim's dedicated server needs the 32-bit libraries that steamcmd uses, such as `lib32gcc-s1` on Debian, which the image has.
-
 Check that it works:
 
 ```sh
-valheimw --version
+docker run --rm ghcr.io/frantjc/valheimw:3.5.9 --version
 ```
 
 ## Run
@@ -46,7 +38,15 @@ docker run \
 Add mods by their Thunderstore name, case-sensitive, with `--mod`, which is repeatable. Valheimw installs the BepInEx version that the mods depend on, or the latest one if none do:
 
 ```sh
-valheimw --mod=Advize/PlantEasily --mod=shudnal/ExtraSlots
+docker run \
+  -e VALHEIM_PASSWORD \
+  -p 2456-2457:2456-2457/udp \
+  -p 8080:8080 \
+  ghcr.io/frantjc/valheimw:3.5.9 \
+  --name=example \
+  --world=example \
+  --mod=Advize/PlantEasily \
+  --mod=shudnal/ExtraSlots
 ```
 
 ## HTTP endpoints
@@ -64,6 +64,8 @@ valheimw --mod=Advize/PlantEasily --mod=shudnal/ExtraSlots
 ## Flags
 
 These are the flags of `valheimw` in its image, and so their defaults are those of the image.
+
+<!-- valheimw --help -->
 
 ```
 Usage:
@@ -108,3 +110,5 @@ Flags:
       --version                            Version for valheimw
       --world string                       Valheim server -world (default "valheimw")
 ```
+
+<!-- /valheimw --help -->
