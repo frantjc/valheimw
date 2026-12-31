@@ -3,44 +3,51 @@
 lockfile_version = 5
 
 [[tools.dagger]]
-version = "1.0.0"
+version = "1.0.1"
 backend = "aqua:dagger/dagger"
-specifiers = ["1.0.0"]
+specifiers = ["1.0.1"]
 
 [tools.dagger."platforms.linux-arm64"]
-checksum = "sha256:3bd21392876d756babee16db158187a142f774a9c30f74a6cd04f4c5994053b0"
-url = "https://github.com/dagger/dagger/releases/download/v1.0.0/dagger_v1.0.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/917603185"
+checksum = "sha256:0406957995ae64066d90215cb7e8508e42a267c40c49e612753b989560809e4b"
+checksum_source = "mise-versions"
+url = "https://github.com/dagger/dagger/releases/download/v1.0.1/dagger_v1.0.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/974650449"
 
 [tools.dagger."platforms.linux-arm64-musl"]
-checksum = "sha256:3bd21392876d756babee16db158187a142f774a9c30f74a6cd04f4c5994053b0"
-url = "https://github.com/dagger/dagger/releases/download/v1.0.0/dagger_v1.0.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/917603185"
+checksum = "sha256:0406957995ae64066d90215cb7e8508e42a267c40c49e612753b989560809e4b"
+checksum_source = "mise-versions"
+url = "https://github.com/dagger/dagger/releases/download/v1.0.1/dagger_v1.0.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/974650449"
 
 [tools.dagger."platforms.linux-x64"]
-checksum = "sha256:c904337c5b2bb118dfbb56531a36e927bc32310211a13550c2c23bcb2de7db9d"
-url = "https://github.com/dagger/dagger/releases/download/v1.0.0/dagger_v1.0.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/917603189"
+checksum = "sha256:786a1e168683b44cbd98f7a1a53f22d5ee8883cdcfcf0bf99b62af702d80349f"
+checksum_source = "mise-versions"
+url = "https://github.com/dagger/dagger/releases/download/v1.0.1/dagger_v1.0.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/974650443"
 
 [tools.dagger."platforms.linux-x64-musl"]
-checksum = "sha256:c904337c5b2bb118dfbb56531a36e927bc32310211a13550c2c23bcb2de7db9d"
-url = "https://github.com/dagger/dagger/releases/download/v1.0.0/dagger_v1.0.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/917603189"
+checksum = "sha256:786a1e168683b44cbd98f7a1a53f22d5ee8883cdcfcf0bf99b62af702d80349f"
+checksum_source = "mise-versions"
+url = "https://github.com/dagger/dagger/releases/download/v1.0.1/dagger_v1.0.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/974650443"
 
 [tools.dagger."platforms.macos-arm64"]
-checksum = "sha256:6dde9653f8d1427c4a96bdaf9c50df3a1bf09e0058dfa0dc11bcb1cde6314d76"
-url = "https://github.com/dagger/dagger/releases/download/v1.0.0/dagger_v1.0.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/917603175"
+checksum = "sha256:d25ab5b6da6dcf26e8f37734f664c019e84a4eb64239cfc358d32213ccdd1d2f"
+checksum_source = "mise-versions"
+url = "https://github.com/dagger/dagger/releases/download/v1.0.1/dagger_v1.0.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/974650451"
 
 [tools.dagger."platforms.macos-x64"]
-checksum = "sha256:8dfffd28c0baabf663710bac76be50af1cc2a488a7ed002d01879b3ea3066643"
-url = "https://github.com/dagger/dagger/releases/download/v1.0.0/dagger_v1.0.0_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/917603191"
+checksum = "sha256:2edf7afe5150edc7fc989e59d69d4a18444c74ca20d968d28e5e88fac924992a"
+checksum_source = "mise-versions"
+url = "https://github.com/dagger/dagger/releases/download/v1.0.1/dagger_v1.0.1_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/974650450"
 
 [tools.dagger."platforms.windows-x64"]
-checksum = "sha256:1906713a0aa3ed8ed44ddbeeea086215a1912df0b7ca2a8fdf887c443109d0fe"
-url = "https://github.com/dagger/dagger/releases/download/v1.0.0/dagger_v1.0.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/917603182"
+checksum = "sha256:6da4d1c50e4db4a5d10f6572fba7572b7bc9a18a379cd905b99193960ee8b0a7"
+checksum_source = "mise-versions"
+url = "https://github.com/dagger/dagger/releases/download/v1.0.1/dagger_v1.0.1_windows_amd64.zip"
+url_api = "https://api.github.com/repos/dagger/dagger/releases/assets/974650452"
 
 [[tools.go]]
 version = "1.27.5"

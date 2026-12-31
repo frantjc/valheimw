@@ -1,5 +1,5 @@
 min_version = "2026.12.9"
 
 [tools]
-dagger = "1.0.0"
+dagger = "1.0.1"
 go = "1.27.5"

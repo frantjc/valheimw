@@ -3,18 +3,18 @@ dang = "2.5"
 [imports]
 
 [imports.Dagger]
-dagger = "v1.0.0"
+dagger = "v1.0.1"
 
 [imports.Dagger.modules]
 
 [imports.Dagger.modules.archive]
-source = "github.com/frantjc/daggerverse/archive@d0e7ae08145284206d0a929c52171512abd17ca8"
+source = "github.com/frantjc/daggerverse/archive@656c0f9ade9790cf6d1733d516ac88eeae2dc5ba"
 
 [imports.Dagger.modules.gh]
-source = "github.com/frantjc/daggerverse/gh@d0e7ae08145284206d0a929c52171512abd17ca8"
+source = "github.com/frantjc/daggerverse/gh@656c0f9ade9790cf6d1733d516ac88eeae2dc5ba"
 
 [imports.Dagger.modules.go]
-source = "github.com/frantjc/daggerverse/go@d0e7ae08145284206d0a929c52171512abd17ca8"
+source = "github.com/frantjc/daggerverse/go@656c0f9ade9790cf6d1733d516ac88eeae2dc5ba"
 
 [imports.Dagger.modules.upx]
-source = "github.com/frantjc/daggerverse/upx@d0e7ae08145284206d0a929c52171512abd17ca8"
+source = "github.com/frantjc/daggerverse/upx@656c0f9ade9790cf6d1733d516ac88eeae2dc5ba"
